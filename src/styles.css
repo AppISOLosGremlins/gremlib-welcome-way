@@ -361,22 +361,36 @@
 .book-detail-attrs dd { margin: 4px 0 0; font-size: 0.875rem; font-weight: 600; overflow-wrap: anywhere; }
 .book-detail-price { margin: 20px 0 0; font-family: var(--font-display); font-size: 1.875rem; font-weight: 700; color: var(--primary); }
 
-/* Illustrated cover */
-.book-cover { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; aspect-ratio: 2 / 3; width: 100%; padding: 16px 14px; border-radius: 6px 14px 14px 6px; overflow: hidden; color: #fff; box-shadow: inset 6px 0 0 color-mix(in oklch, #000 22%, transparent), 0 12px 28px color-mix(in oklch, #000 24%, transparent); }
-.book-cover-small { max-width: 120px; }
-.book-cover-genre { font-size: 0.5rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.85; }
-.book-cover-title { font-family: var(--font-display); font-size: 1.0625rem; line-height: 1.2; font-weight: 700; }
-.book-cover-author { font-size: 0.625rem; opacity: 0.85; }
-.book-cover-mark { position: absolute; top: 14px; right: 14px; width: 26px; height: 26px; opacity: 0.35; }
-.book-cover-fantasia { background: linear-gradient(160deg, oklch(0.42 0.13 165), oklch(0.28 0.09 200)); }
-.book-cover-ciencia { background: linear-gradient(160deg, oklch(0.45 0.14 250), oklch(0.26 0.1 290)); }
-.book-cover-misterio { background: linear-gradient(160deg, oklch(0.36 0.06 260), oklch(0.22 0.04 280)); }
-.book-cover-romance { background: linear-gradient(160deg, oklch(0.55 0.16 15), oklch(0.36 0.12 350)); }
-.book-cover-historia { background: linear-gradient(160deg, oklch(0.5 0.11 70), oklch(0.32 0.08 50)); }
-.book-cover-infantil { background: linear-gradient(160deg, oklch(0.62 0.16 120), oklch(0.42 0.12 160)); }
-.book-cover-poesia { background: linear-gradient(160deg, oklch(0.55 0.1 320), oklch(0.35 0.08 300)); }
-.book-cover-ensayo { background: linear-gradient(160deg, oklch(0.48 0.08 210), oklch(0.3 0.06 230)); }
-.book-cover-default { background: linear-gradient(160deg, var(--primary), oklch(0.3 0.08 200)); }
+/* Original typographic covers: local artwork, no third-party image requests. */
+.book-cover { --cover-base: oklch(0.30 0.06 170); --cover-top: oklch(0.48 0.09 160); --cover-ink: oklch(0.90 0.07 85); position: relative; isolation: isolate; display: flex; flex-direction: column; aspect-ratio: 2 / 3; width: 100%; padding: 1rem; border-radius: .2rem .55rem .55rem .2rem; overflow: hidden; color: oklch(0.99 0.005 90); background: linear-gradient(var(--cover-angle, 150deg), var(--cover-top), var(--cover-base)); box-shadow: inset 5px 0 0 oklch(0 0 0 / .2), inset 6px 0 0 oklch(1 0 0 / .12), 0 .4rem .8rem oklch(0 0 0 / .16); border: 1px solid oklch(1 0 0 / .12); }
+.book-cover::after { content: ""; position: absolute; inset: .5rem; border: 1px solid oklch(1 0 0 / .18); pointer-events: none; z-index: -1; }
+.book-cover[data-cover-tone="1"] { --cover-base: oklch(0.27 0.08 270); --cover-top: oklch(0.46 0.13 260); --cover-ink: oklch(0.88 0.08 205); }
+.book-cover[data-cover-tone="2"] { --cover-base: oklch(0.28 0.07 340); --cover-top: oklch(0.46 0.12 350); --cover-ink: oklch(0.90 0.07 65); }
+.book-cover[data-cover-tone="3"] { --cover-base: oklch(0.30 0.06 55); --cover-top: oklch(0.49 0.10 65); --cover-ink: oklch(0.92 0.06 90); }
+.book-cover[data-cover-tone="4"] { --cover-base: oklch(0.28 0.07 305); --cover-top: oklch(0.47 0.12 300); --cover-ink: oklch(0.91 0.05 330); }
+.book-cover[data-cover-tone="5"] { --cover-base: oklch(0.28 0.05 220); --cover-top: oklch(0.46 0.08 215); --cover-ink: oklch(0.90 0.07 160); }
+.book-cover[data-cover-tone="6"] { --cover-base: oklch(0.28 0.05 120); --cover-top: oklch(0.46 0.08 120); --cover-ink: oklch(0.91 0.08 90); }
+.book-cover[data-cover-tone="7"] { --cover-base: oklch(0.28 0.07 35); --cover-top: oklch(0.48 0.11 35); --cover-ink: oklch(0.92 0.06 75); }
+.book-cover-art { position: absolute; inset: 4% 0 auto; width: 100%; height: 75%; color: var(--cover-ink); z-index: -2; }
+.book-cover-cutout { fill: var(--cover-base); }
+.book-cover-genre { font-size: .5rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; z-index: 1; }
+.book-cover-lettering { margin-top: auto; display: flex; flex-direction: column; gap: .45rem; position: relative; padding-top: 1rem; }
+.book-cover-lettering::before { content: ""; position: absolute; inset: -1rem -1.1rem -3rem; background: linear-gradient(transparent, oklch(0.12 0.015 250 / .92) 40%); z-index: -1; }
+.book-cover-title { font-family: var(--font-display), Georgia, serif; font-size: 1.3rem; line-height: 1.12; font-weight: 700; text-wrap: balance; overflow-wrap: anywhere; }
+.book-cover-author { font-size: .7rem; line-height: 1.35; }
+.book-cover-imprint { margin-top: .9rem; font-size: .4rem; letter-spacing: .18em; }
+.book-cover-small { padding: .6rem .5rem .5rem .65rem; max-width: 7rem; min-height: 9.5rem; align-self: start; }
+.book-cover-small .book-cover-title { font-size: .75rem; line-height: 1.14; }
+.book-cover-small .book-cover-author { font-size: .5rem; }
+.book-cover-small .book-cover-genre { font-size: .35rem; letter-spacing: .08em; }
+.book-cover-small .book-cover-lettering { gap: .3rem; padding-top: 2rem; }
+.book-cover-small .book-cover-imprint { font-size: .28rem; margin-top: .5rem; }
+/* Cover colours are artwork, never stock/status codes. In adapted modes, use the
+   user's semantic palette; silhouettes and typography keep books distinguishable. */
+html[data-color-vision]:not([data-color-vision="none"]) .book-cover { --cover-base: var(--primary); --cover-top: var(--foreground); --cover-ink: var(--primary-foreground); }
+html[data-high-contrast="true"] .book-cover { background: var(--background); color: var(--foreground); border: 2px solid var(--foreground); box-shadow: none; --cover-ink: var(--foreground); --cover-base: var(--background); }
+html[data-high-contrast="true"] .book-cover-lettering::before { background: var(--background); }
+html[data-high-contrast="true"] .book-cover::after { border-color: var(--foreground); }
 
 @media (max-width: 600px) {
   .book-detail { grid-template-columns: 1fr; gap: 18px; }
@@ -676,3 +690,27 @@ html.dark .book-cover-default { background: linear-gradient(160deg, oklch(0.40 0
 .gizmo-composer textarea { resize: none; width: 100%; background: var(--background); color: var(--foreground); border: 1px solid var(--input); border-radius: .75rem; padding: .6rem; font: inherit; max-height: 6rem; }
 .gizmo-composer > p { grid-column: 1 / -1; line-height: 1.4; }
 @media (min-width: 640px) { .gizmo-panel { inset: 1rem 1rem 1rem auto; height: auto; width: min(28rem, calc(100vw - 2rem)); border-radius: 1.25rem; } }
+
+/* Catalog row: cover at left, text in the middle, price and basket at right. */
+.catalog-book-illustrated { align-items: stretch; gap: 0; }
+.catalog-book-illustrated .catalog-book-link { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: start; gap: 1rem; padding: 1rem; }
+.catalog-book-illustrated .book-cover { margin: 0; }
+.catalog-book-illustrated .catalog-book-info { padding-top: .2rem; overflow-wrap: anywhere; }
+.catalog-book-actions { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: .75rem; padding: 1rem 1rem 1rem 0; flex-shrink: 0; }
+.catalog-book-actions .catalog-add { margin: 0; }
+.catalog-book-actions .catalog-book-price { white-space: nowrap; }
+@media (max-width: 480px) {
+  .catalog-book-illustrated .catalog-book-link { grid-template-columns: 4.5rem minmax(0, 1fr); padding: .75rem; gap: .65rem; }
+  .catalog-book-illustrated .book-cover-small { min-height: 7rem; }
+  .catalog-book-illustrated .book-cover-small .book-cover-title { font-size: .6rem; }
+  .catalog-book-illustrated .book-cover-small .book-cover-author { font-size: .42rem; }
+  .catalog-book-illustrated .book-cover-small .book-cover-genre { display: none; }
+  .catalog-book-illustrated .book-cover-small .book-cover-imprint { display: none; }
+  .catalog-book-actions { padding: .75rem .75rem .75rem 0; }
+  .catalog-book-actions .catalog-book-price { font-size: .8rem; }
+}
+/* Give enlarged text the full row width beside the cover; keep actions reachable. */
+html[data-large-text="true"] .catalog-book-illustrated { flex-wrap: wrap; }
+html[data-large-text="true"] .catalog-book-illustrated .catalog-book-link { flex-basis: 100%; }
+html[data-large-text="true"] .catalog-book-illustrated .catalog-book-actions { width: 100%; flex-direction: row; align-items: center; padding: 0 1rem 1rem; }
+html[data-large-text="true"] .catalog-book-illustrated .catalog-add { margin: 0; }
