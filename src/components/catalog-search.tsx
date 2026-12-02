@@ -1,3 +1,4 @@
+import { BookCover } from "@/components/book-cover";
 import { AddToBasket } from "@/components/add-to-basket";
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
@@ -53,8 +54,9 @@ export function CatalogSearch({ books, filters, onChange }: { books: CatalogBook
     {results.length > 0 ? (
       <ul className="catalog-results">
         {results.map(book => (
-          <li key={book.id} className="catalog-book catalog-book-purchasable">
+          <li key={book.id} className="catalog-book catalog-book-purchasable catalog-book-illustrated">
             <Link to="/libro/$bookId" params={{ bookId: book.id }} className="catalog-book-link" aria-label={`Ver ficha de ${book.title}`}>
+              <BookCover title={book.title} author={book.author} genre={book.genre} size="small" decorative />
               <div className="catalog-book-info">
                 <span className="catalog-book-genre">{book.genre}</span>
                 <h3>{book.title}</h3>
@@ -65,9 +67,11 @@ export function CatalogSearch({ books, filters, onChange }: { books: CatalogBook
                   {typeof book.stock === "number" && <span>{book.stock > 0 ? `${book.stock} en stock` : "Agotado"}</span>}
                 </div>
               </div>
-              <span className="catalog-book-price">{book.price.toFixed(2)} €</span>
             </Link>
-            <AddToBasket book={book} compact />
+            <div className="catalog-book-actions">
+              <span className="catalog-book-price">{book.price.toFixed(2)} €</span>
+              <AddToBasket book={book} compact />
+            </div>
           </li>
         ))}
       </ul>
