@@ -174,6 +174,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      consume_gizmo_quota: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       confirm_restock: {
         Args: { items: Json; request_id: string }
         Returns: undefined
