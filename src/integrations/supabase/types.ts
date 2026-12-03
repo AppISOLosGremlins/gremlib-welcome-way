@@ -57,6 +57,39 @@ export type Database = {
         }
         Relationships: []
       }
+      gizmo_usage: {
+        Row: {
+          day_count: number
+          day_start: string
+          minute_count: number
+          minute_start: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          day_count?: number
+          day_start: string
+          minute_count?: number
+          minute_start: string
+          user_id: string
+        }
+        Update: {
+          day_count?: number
+          day_start?: string
+          minute_count?: number
+          minute_start?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gizmo_usage_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -182,6 +215,10 @@ export type Database = {
       confirm_restock: {
         Args: { items: Json; request_id: string }
         Returns: undefined
+      }
+      consume_gizmo_quota: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
       }
       has_role: {
         Args: {
