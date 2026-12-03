@@ -28,6 +28,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author: string
           created_at?: string
@@ -65,6 +66,7 @@ export type Database = {
           reading_preferences: string[]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -87,19 +89,20 @@ export type Database = {
         Row: {
           actor: string
           created_at: string
-          items: Json
+          items: NonNullable<Json>
           request_id: string
         }
+        ComputedFields: never
         Insert: {
           actor: string
           created_at?: string
-          items: Json
+          items: NonNullable<Json>
           request_id: string
         }
         Update: {
           actor?: string
           created_at?: string
-          items?: Json
+          items?: NonNullable<Json>
           request_id?: string
         }
         Relationships: []
@@ -115,6 +118,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           author_name?: string
           body: string
@@ -153,6 +157,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -174,10 +179,6 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      consume_gizmo_quota: {
-        Args: Record<PropertyKey, never>
-        Returns: boolean
-      }
       confirm_restock: {
         Args: { items: Json; request_id: string }
         Returns: undefined
