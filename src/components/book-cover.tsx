@@ -1,6 +1,8 @@
-import { type CSSProperties } from "react";
+import { bookEdition } from "@/lib/book-editions";
+import { useState, type CSSProperties } from "react";
 
 type BookCoverProps = {
+  isbn?: string;
   title: string;
   author: string;
   genre: string;
@@ -51,7 +53,18 @@ function CoverArtwork({ motif }: { motif: number }) {
   </svg>;
 }
 
-export function BookCover({ title, author, genre, size = "large", decorative = false }: BookCoverProps) {
+export function BookCover({ isbn, title, author, genre, size = "large", decorative = false }: BookCoverProps) {
+  const [failedSource, setFailedSource] = useState<string>();
+  const edition = bookEdition(isbn);
+  if (edition && failedSource !== edition.cover) return <img
+    src={edition.cover} className={`book-cover-photo book-cover-photo-${size}`}
+    width={200} height={300} loading={size === "small" ? "lazy" : "eager"} decoding="async"
+    alt={decorative ? "" : `Portada de ${title}, de ${author}`} aria-hidden={decorative || undefined}
+    onError={() => setFailedSource(edition.cover)} />;
+  return <IllustratedCover title={title} author={author} genre={genre} size={size} decorative={decorative} />;
+}
+
+function IllustratedCover({ title, author, genre, size = "large", decorative = false }: BookCoverProps) {
   const seed = coverSeed(`${title}|${author}`);
   const normalized = genre.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const motifs: Record<string, number> = { fantasia: 0, "ciencia ficcion": 1, misterio: 2, romance: 3, poesia: 4, historia: 5 };
