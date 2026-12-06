@@ -714,3 +714,26 @@ html[data-large-text="true"] .catalog-book-illustrated { flex-wrap: wrap; }
 html[data-large-text="true"] .catalog-book-illustrated .catalog-book-link { flex-basis: 100%; }
 html[data-large-text="true"] .catalog-book-illustrated .catalog-book-actions { width: 100%; flex-direction: row; align-items: center; padding: 0 1rem 1rem; }
 html[data-large-text="true"] .catalog-book-illustrated .catalog-add { margin: 0; }
+
+/* ISBN scanning shares the application's semantic accessibility palette. */
+.catalog-scan-row { margin: .75rem 0; }
+.catalog-scan-trigger { min-height: 2.75rem; }
+.scanner-overlay { position: fixed; inset: 0; z-index: 80; background: oklch(0 0 0 / .5); }
+.scanner-panel { position: fixed; z-index: 81; inset: 50% auto auto 50%; transform: translate(-50%, -50%); width: min(30rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 2rem); overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: .85rem; padding: 1.25rem; border: 1px solid var(--border); border-radius: 1.25rem; background: var(--background); color: var(--foreground); }
+.scanner-heading { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.scanner-heading h2 { font-size: 1.25rem; font-weight: 700; }
+.scanner-camera { position: relative; background: oklch(.15 0 0); border-radius: .75rem; overflow: hidden; }
+.scanner-camera video { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+.scanner-camera p { padding: .65rem; color: oklch(1 0 0); font-size: .85rem; }
+.scanner-guide { position: absolute; inset: 25% 7% 40%; border: 2px dashed oklch(1 0 0); border-radius: .5rem; pointer-events: none; }
+.scanner-placeholder { display: grid; justify-items: center; gap: .75rem; padding: 1.5rem; border-radius: .75rem; background: var(--secondary); color: var(--secondary-foreground); text-align: center; }
+.scanner-placeholder svg { width: 3rem; height: 3rem; }
+.scanner-manual { display: grid; gap: .6rem; padding-top: .75rem; border-top: 1px solid var(--border); }
+.scanner-manual label { font-weight: 600; }
+.scanner-privacy { font-size: .75rem; color: var(--muted-foreground); }
+.scanner-message { border-left: 3px solid var(--primary); padding: .65rem; background: var(--secondary); color: var(--secondary-foreground); overflow-wrap: anywhere; }
+.scanner-panel button { white-space: normal; height: auto; min-height: 2.75rem; }
+.book-cover-photo { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: contain; align-self: start; border-radius: .2rem .5rem .5rem .2rem; background: var(--card); border: 1px solid var(--border); box-shadow: 0 .4rem .8rem oklch(0 0 0 / .16); }
+.book-cover-photo-small { max-width: 7rem; }
+@media (max-width: 600px) { .book-cover-photo-large { max-width: 190px; margin-inline: auto; } }
+html[data-high-contrast="true"] .book-cover-photo { border: 2px solid var(--foreground); box-shadow: none; }

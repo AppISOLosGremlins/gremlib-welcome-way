@@ -1,4 +1,4 @@
-export const catalogGenres = ["Fantasía", "Ciencia ficción", "Misterio", "Romance", "Historia", "Infantil", "Poesía", "Ensayo"];
+export const catalogGenres = ["Fantasía", "Ciencia ficción", "Misterio", "Romance", "Historia", "Infantil", "Poesía", "Ensayo", "Economía y empresa"];
 export type CatalogFilters = { q: string; genre: string; min: string; max: string; format: string };
 export type CatalogBook = { id: string; title: string; author: string; isbn: string; genre: string; price: number; format: string; stock?: number; description?: string };
 export const emptyCatalogFilters: CatalogFilters = { q: "", genre: "", min: "", max: "", format: "" };

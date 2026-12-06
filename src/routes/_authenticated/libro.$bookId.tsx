@@ -1,3 +1,4 @@
+import { bookEdition } from "@/lib/book-editions";
 import { AddToBasket } from "@/components/add-to-basket";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
@@ -54,13 +55,14 @@ function BookPage() {
         <Link to="/catalogo" search={emptyCatalogFilters}><ArrowLeft />Volver al catálogo</Link>
       </Button>
       <article className="book-detail">
-        <BookCover title={book.title} author={book.author} genre={book.genre} />
+        <BookCover isbn={book.isbn} title={book.title} author={book.author} genre={book.genre} />
         <div className="book-detail-info">
           <p className="welcome-eyebrow">FICHA DEL LIBRO</p>
           <h1 className="member-title">{book.title}</h1>
           <p className="book-detail-author">{book.author}</p>
           {book.description && <p className="book-detail-description">{book.description}</p>}
           <dl className="book-detail-attrs">
+            {bookEdition(book.isbn) && <div><dt>Editorial</dt><dd>{bookEdition(book.isbn)?.publisher}</dd></div>}
             <div><dt><Tag aria-hidden="true" />Género</dt><dd>{book.genre}</dd></div>
             <div><dt><Layers aria-hidden="true" />Formato</dt><dd>{book.format}</dd></div>
             <div><dt><Barcode aria-hidden="true" />ISBN</dt><dd>{book.isbn || "Sin ISBN"}</dd></div>

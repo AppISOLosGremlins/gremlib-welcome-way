@@ -1,3 +1,5 @@
+import { BookScanner } from "@/components/book-scanner";
+import { prioritizeFeaturedBooks } from "@/lib/book-editions";
 import { BookCover } from "@/components/book-cover";
 import { AddToBasket } from "@/components/add-to-basket";
 import { useEffect, useState } from "react";
@@ -16,7 +18,7 @@ export function CatalogSearch({ books, filters, onChange }: { books: CatalogBook
   const [error, setError] = useState("");
   useEffect(() => { setQuery(filters.q); }, [filters.q]);
   const activeCount = [filters.genre, filters.min || filters.max, filters.format].filter(Boolean).length;
-  const results = filterCatalog(books, filters);
+  const results = prioritizeFeaturedBooks(filterCatalog(books, filters));
   const chips: { key: keyof CatalogFilters; label: string }[] = [];
   if (filters.genre) chips.push({ key: "genre", label: filters.genre });
   if (filters.min) chips.push({ key: "min", label: `Desde ${filters.min} €` });
@@ -49,6 +51,7 @@ export function CatalogSearch({ books, filters, onChange }: { books: CatalogBook
         </SheetContent>
       </Sheet>
     </div>
+    <div className="catalog-scan-row"><BookScanner books={books} /></div>
     {chips.length > 0 && <div className="catalog-active-filters">{chips.map(chip => <Button key={chip.key} variant="outline" size="sm" onClick={() => onChange({ ...filters, [chip.key]: "" })} aria-label={`Quitar filtro: ${chip.label}`}>{chip.label}<X /></Button>)}</div>}
     <div className="catalog-results-heading"><span>{results.length} {results.length === 1 ? "libro" : "libros"}</span>{(filters.q || activeCount > 0) && <Button variant="quiet" size="sm" onClick={() => { setQuery(""); onChange(emptyCatalogFilters); }}><RotateCcw />Limpiar búsqueda</Button>}</div>
     {results.length > 0 ? (
@@ -56,7 +59,7 @@ export function CatalogSearch({ books, filters, onChange }: { books: CatalogBook
         {results.map(book => (
           <li key={book.id} className="catalog-book catalog-book-purchasable catalog-book-illustrated">
             <Link to="/libro/$bookId" params={{ bookId: book.id }} className="catalog-book-link" aria-label={`Ver ficha de ${book.title}`}>
-              <BookCover title={book.title} author={book.author} genre={book.genre} size="small" decorative />
+              <BookCover title={book.title} author={book.author} genre={book.genre} isbn={book.isbn} size="small" decorative />
               <div className="catalog-book-info">
                 <span className="catalog-book-genre">{book.genre}</span>
                 <h3>{book.title}</h3>
