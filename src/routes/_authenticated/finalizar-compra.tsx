@@ -53,7 +53,7 @@ function CheckoutPage() {
     <Button variant="quiet" asChild><Link to="/cesta"><ArrowLeft aria-hidden="true" /> Volver a la cesta</Link></Button>
     <p className="welcome-eyebrow">CASI EN TUS MANOS</p><h1 className="member-title">Preparar pedido</h1>
     <p className="shop-note">Todos los campos son obligatorios. Esta compra es una demostración: no se cobra ni se realiza un envío.</p>
-    <form className="auth-form checkout-form" onSubmit={review}>
+    <form className="auth-form checkout-form checkout-layout" onSubmit={review}>
       <fieldset disabled={busy}><legend>Datos de entrega</legend><div className="checkout-fields">
         {fields.map(field => <div key={field.key} className={field.key === "address" ? "checkout-wide" : ""}>
           <label htmlFor={`delivery-${field.key}`}>{field.label}</label>
@@ -62,7 +62,7 @@ function CheckoutPage() {
         </div>)}
       </div></fieldset>
       <section className="shop-summary" aria-label="Resumen del pedido"><h2>Tu pedido</h2><ul className="shop-order-lines">{shop.items.map(item => <li key={item.id}><span>{item.quantity} × {item.title}</span></li>)}</ul><p className="shop-total"><span>Total</span><strong>{money(totalCents(shop.items))}</strong></p></section>
-      <Button ref={reviewButton} variant="welcome" type="submit" disabled={busy}>Revisar y confirmar<Check aria-hidden="true" /></Button>
+      <Button className="checkout-submit" ref={reviewButton} variant="welcome" type="submit" disabled={busy}>Revisar y confirmar<Check aria-hidden="true" /></Button>
     </form>
     <Dialog open={confirm} onOpenChange={open => { if (!busy) { setConfirm(open); setError(""); } }}>
       <DialogContent className="shop-dialog" onEscapeKeyDown={event => { if (busy) event.preventDefault(); }} onInteractOutside={event => { if (busy) event.preventDefault(); }} onCloseAutoFocus={event => { if (order) event.preventDefault(); else { event.preventDefault(); reviewButton.current?.focus(); } }}>
