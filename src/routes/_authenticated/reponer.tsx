@@ -73,9 +73,11 @@ function Inventory({ userId }: { userId: string }) {
     {catalog.isPending && <p role="status">Consultando existencias…</p>}
     {catalog.isError && <div role="alert">No se ha podido actualizar el catálogo. <Button variant="outline" onClick={() => void catalog.refetch()}>Reintentar</Button></div>}
     {catalog.isSuccess && !books.length && <p>No hay libros en el catálogo.</p>}
+    <div className="inventory-layout"><div className="inventory-books">
+    <a className="inventory-summary-link" href="#restock-summary">Ir a la cesta de reposición ({selected.length})</a>
     <ul className="stock-list">{books.map(book => <li key={book.id}><div><Link to="/libro/$bookId" params={{ bookId: book.id }}><strong>{book.title}</strong></Link><p>{book.author}</p><StockStatus stock={book.stock} /></div>
-      <Button variant="outline" disabled={busy || (selected.length >= 100 && !(book.id in draft.lines))} aria-pressed={book.id in draft.lines} aria-label={`Seleccionar ${book.title} para reponer`} onClick={() => edit(book.id, book.id in draft.lines ? undefined : "1")}>{book.id in draft.lines ? "Seleccionado" : "Seleccionar"}</Button></li>)}</ul>
-    <section className="shop-summary"><h2><PackagePlus aria-hidden="true" /> Cesta de reposición</h2>
+      <Button variant="outline" disabled={busy || (selected.length >= 100 && !(book.id in draft.lines))} aria-pressed={book.id in draft.lines} aria-label={`Seleccionar ${book.title} para reponer`} onClick={() => edit(book.id, book.id in draft.lines ? undefined : "1")}>{book.id in draft.lines ? "Seleccionado" : "Seleccionar"}</Button></li>)}</ul></div>
+    <section className="shop-summary restock-summary" id="restock-summary" tabIndex={-1}><h2><PackagePlus aria-hidden="true" /> Cesta de reposición</h2>
       {!selected.length ? <p>Todavía no has seleccionado libros.</p> : <form onSubmit={e => { e.preventDefault(); void submit(); }}>
         {selected.map(([id, q]) => <div className="restock-line" key={id}><label htmlFor={"units-"+id}>{books.find(b => b.id===id)?.title ?? "Libro no disponible"} · Unidades a añadir</label>
           <Input id={"units-"+id} type="number" min={1} max={9999} step={1} required value={q} disabled={busy} onChange={e=>edit(id,e.target.value)} />
@@ -84,5 +86,5 @@ function Inventory({ userId }: { userId: string }) {
         <Button variant="welcome" type="submit" disabled={!valid || busy || catalog.isError}>{busy ? "Confirmando…" : "Confirmar reposición"}</Button>
       </form>}
       <p role="status">{message}</p>{error && <p role="alert">{error}</p>}
-    </section></>;
+    </section></div></>;
 }

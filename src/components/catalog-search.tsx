@@ -55,7 +55,7 @@ export function CatalogSearch({ books, filters, onChange }: { books: CatalogBook
     {chips.length > 0 && <div className="catalog-active-filters">{chips.map(chip => <Button key={chip.key} variant="outline" size="sm" onClick={() => onChange({ ...filters, [chip.key]: "" })} aria-label={`Quitar filtro: ${chip.label}`}>{chip.label}<X /></Button>)}</div>}
     <div className="catalog-results-heading"><span>{results.length} {results.length === 1 ? "libro" : "libros"}</span>{(filters.q || activeCount > 0) && <Button variant="quiet" size="sm" onClick={() => { setQuery(""); onChange(emptyCatalogFilters); }}><RotateCcw />Limpiar búsqueda</Button>}</div>
     {results.length > 0 ? (
-      <ul className="catalog-results">
+      <ul className="catalog-results catalog-grid">
         {results.map(book => (
           <li key={book.id} className="catalog-book catalog-book-purchasable catalog-book-illustrated">
             <Link to="/libro/$bookId" params={{ bookId: book.id }} className="catalog-book-link" aria-label={`Ver ficha de ${book.title}`}>

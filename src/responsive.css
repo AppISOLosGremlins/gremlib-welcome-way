@@ -1,0 +1,198 @@
+/* Reto 15: layout follows available space, while themes remain in styles.css.
+   Rem-based breakpoints and flexible columns also accommodate enlarged text. */
+:root { --content-width: 76rem; --page-gutter: clamp(1rem, 3vw, 2rem); }
+.member-header, .member-content { max-width: var(--content-width); padding-inline: var(--page-gutter); }
+.member-content { padding-bottom: 3rem; }
+.member-page { padding-bottom: calc(7rem + env(safe-area-inset-bottom)); }
+html[data-large-text="true"] .member-page { padding-bottom: calc(8rem + env(safe-area-inset-bottom)); }
+.member-tabs { max-width: 52rem; padding-inline: max(.5rem, env(safe-area-inset-left)); }
+.member-tabs .quiet-button { min-height: 3rem; height: auto; padding-block: .4rem; }
+.member-tabs .quiet-button > span { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; }
+.member-tabs .basket-count { margin-inline-start: .2rem; }
+.member-header, .welcome-header, .auth-header-actions, .member-section-heading { flex-wrap: wrap; }
+.member-header, .welcome-header { row-gap: .75rem; }
+.auth-header-actions { flex-shrink: 1; justify-content: flex-end; }
+.welcome-page { overflow: clip; }
+.welcome-header, .welcome-accessibility, .welcome-footer { padding-inline: var(--page-gutter); }
+.welcome-footer { gap: .75rem; flex-wrap: wrap; }
+.welcome-content, .auth-content { flex-shrink: 0; }
+.welcome-description, .auth-description, .auth-body, .shop-order, .stock-list li,
+.review-card, .book-detail-info, .option-copy { overflow-wrap: anywhere; }
+.auth-content { max-width: 32rem; padding-inline: var(--page-gutter); padding-block: 1rem 2rem; }
+.auth-body h1 { font-size: clamp(1.6rem, 4vw, 2rem); }
+.auth-form, .auth-body, .auth-form fieldset, .checkout-fields > div { min-width: 0; }
+.auth-form input:not([type="checkbox"]), .catalog-search-field input, .gizmo-composer textarea,
+.scanner-manual input, .review-form textarea, .catalog-filter-form input { font-size: 1rem; }
+.auth-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.auth-tabs .quiet-button { height: auto; min-height: 2.75rem; white-space: normal; text-align: center; }
+.password-field .quiet-button { min-width: 2.5rem; min-height: 2.5rem; top: 2px; right: 2px; }
+.forgot-link { height: auto; min-height: 2.75rem; white-space: normal; text-align: end; }
+.welcome-button { height: auto; min-height: 3.25rem; padding-block: .8rem; white-space: normal; }
+.auth-message { flex-wrap: wrap; }
+.genre-options { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .5rem; }
+.genre-option { min-height: 2.75rem; padding: .35rem; }
+.genre-option input { flex-shrink: 0; }
+.member-profile { max-width: 40rem; }
+.profile-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.profile-links > a { flex: 1 1 10rem; min-height: 2.75rem; }
+.member-greeting { flex-wrap: wrap; }
+.member-greeting img { width: clamp(5rem, 18vw, 10rem); height: auto; }
+.member-title { font-size: clamp(1.8rem, 4vw, 2.5rem); }
+.home-options { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.home-options .home-option { min-width: 0; padding: 1.5rem; gap: 1rem; }
+.home-option .option-icon, .home-option .option-arrow { flex-shrink: 0; }
+.option-copy strong { font-size: clamp(1.3rem, 3vw, 1.75rem); line-height: 1.2; }
+.member-empty { min-height: min(22rem, 55svh); }
+.member-empty .welcome-button { max-width: 25rem; }
+
+/* Catalog cards get their own space: actions never squeeze the title on phones. */
+.catalog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 29rem), 1fr)); gap: 1rem; }
+.catalog-grid > li { min-width: 0; }
+.catalog-book-illustrated { display: grid; grid-template-columns: minmax(0, 1fr); }
+.catalog-book-illustrated .catalog-book-link { flex: 1; grid-template-columns: clamp(4.5rem, 12vw, 6.5rem) minmax(0, 1fr); }
+.catalog-book-actions { width: 100%; flex-direction: row; align-items: center; padding: 0 1rem 1rem; }
+.catalog-book-actions .catalog-book-price { font-size: .9375rem; }
+.catalog-book-meta span { overflow-wrap: anywhere; }
+.catalog-toolbar { margin-bottom: .75rem; }
+.catalog-results-heading { flex-wrap: wrap; }
+.catalog-active-filters > button { height: auto; min-height: 2.75rem; white-space: normal; text-align: left; }
+.catalog-filter-panel { max-height: 100dvh; padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
+.catalog-filter-actions { padding-bottom: 1rem; }
+.catalog-filter-panel button { white-space: normal; height: auto; min-height: 2.75rem; }
+.catalog-price-range { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
+
+/* Detail, reviews and account history stay readable instead of stretching text. */
+.book-detail { grid-template-columns: minmax(10rem, 15rem) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); }
+.book-detail-description { max-width: 70ch; }
+.book-detail-attrs { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+.book-detail-attrs dt { flex-wrap: wrap; }
+.book-reviews { margin-top: 2.5rem; }
+.review-list { margin-top: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); align-items: start; }
+.review-card, .review-link { min-width: 0; }
+.review-card header { flex-wrap: wrap; }
+.review-stars { flex-shrink: 0; }
+.review-form, .review-mine { width: 100%; max-width: 46rem; }
+.review-rating { flex-wrap: wrap; }
+.review-rating button { min-width: 2.75rem; min-height: 2.75rem; display: grid; place-items: center; }
+.shop-orders { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 29rem), 1fr)); gap: 1rem; margin-top: 1.5rem; align-items: start; }
+.shop-orders .shop-order { margin: 0; min-width: 0; }
+.shop-order-lines li > * { min-width: 0; }
+.shop-order-lines a { flex: 1 1 12rem; }
+.shop-order-heading h2 svg { flex-shrink: 0; }
+
+/* Purchase and replenishment keep summaries beside the task on wide screens. */
+.basket-layout, .inventory-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin-top: 1rem; align-items: start; }
+.basket-layout > *, .inventory-layout > * { min-width: 0; }
+.basket-layout .catalog-results, .basket-layout > .shop-summary, .inventory-layout > .shop-summary { margin: 0; }
+.basket-book .catalog-book-link { flex-wrap: wrap; }
+.basket-book .catalog-book-info { flex: 1 1 12rem; }
+.basket-item-actions button, .stock-list button, .restock-line button { height: auto; min-height: 2.75rem; white-space: normal; }
+.basket-layout .shop-summary .shop-actions { flex-direction: column; }
+.basket-layout .shop-summary .shop-actions > * { flex-basis: auto; }
+.checkout-layout { align-items: start; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+.checkout-layout > .shop-summary { margin: 0; min-width: 0; }
+.checkout-submit { align-self: start; max-width: 32rem; }
+.stock-list { margin-top: .75rem; }
+.stock-list li > div { min-width: 0; flex: 1 1 12rem; }
+.stock-list li > button { flex-shrink: 0; }
+.stock-label { flex-wrap: wrap; }
+.restock-summary { scroll-margin-block: 1rem; }
+.restock-summary h2 { display: flex; align-items: center; gap: .5rem; }
+.restock-summary h2 svg { flex-shrink: 0; }
+.restock-summary form > p { margin-block: 1rem; }
+.inventory-summary-link { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: underline; text-underline-offset: .2em; color: var(--primary); }
+.restock-line { grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; }
+.restock-line label { overflow-wrap: anywhere; }
+
+/* A bounded, independently scrollable dialog keeps its close control visible. */
+.scanner-panel { inset: auto; top: calc(var(--dialog-top, 0px) + var(--dialog-height, 100dvh) / 2); left: 50%; width: min(54rem, calc(100% - 2rem)); max-height: calc(var(--dialog-height, 100dvh) - 2rem); padding: 0; gap: 0; overflow: hidden; }
+.scanner-heading { flex: 0 0 auto; padding: .75rem 1rem; border-bottom: 1px solid var(--border); }
+.scanner-heading h2 { min-width: 0; overflow-wrap: anywhere; }
+.scanner-heading > button { flex-shrink: 0; min-width: 2.75rem; }
+.scanner-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 1rem; }
+.scanner-body > p:first-child { margin-bottom: 1rem; color: var(--muted-foreground); }
+.scanner-layout { display: grid; gap: 1rem; }
+.scanner-capture, .scanner-alternative { min-width: 0; display: flex; flex-direction: column; gap: .75rem; }
+.scanner-capture > button { width: 100%; }
+.scanner-camera { flex-shrink: 0; }
+.scanner-viewfinder { position: relative; }
+.scanner-camera video { height: clamp(8rem, 32dvh, 20rem); width: 100%; aspect-ratio: auto; object-fit: contain; }
+.scanner-guide { inset: 20% 5%; }
+.scanner-camera p { padding: .5rem .75rem; line-height: 1.4; }
+.scanner-placeholder { min-height: 10rem; padding: 1rem; }
+.scanner-privacy { margin-top: 1rem; line-height: 1.5; }
+.scanner-manual { margin: 0; }
+.scanner-manual input { min-width: 0; }
+.scanner-panel button { flex-shrink: 0; }
+
+/* Chat suggestions/errors scroll with the conversation, leaving room to type. */
+.gizmo-panel { container: gizmo / size; inset: auto; top: calc(var(--dialog-top, 0px) + .5rem); left: .5rem; right: .5rem; height: calc(var(--dialog-height, 100dvh) - 1rem); max-height: 56rem; width: auto; border-radius: 1.25rem; }
+.gizmo-messages { overflow-x: hidden; }
+.gizmo-followups { padding: .5rem 0; max-height: none; overflow: visible; }
+.gizmo-error { margin: .5rem 0; max-height: none; overflow: visible; }
+.gizmo-error > div { flex-wrap: wrap; }
+.gizmo-toolbar > span { flex: 1; min-width: 0; }
+.gizmo-toolbar > button { flex: 0 1 50%; min-width: 0; text-align: center; }
+.gizmo-panel button { white-space: normal; height: auto; min-height: 2.75rem; }
+.gizmo-header > button, .gizmo-composer > button { flex-shrink: 0; min-width: 2.75rem; }
+.gizmo-composer { padding-bottom: max(.75rem, env(safe-area-inset-bottom)); }
+.gizmo-composer textarea { min-height: 2.75rem; }
+.gizmo-book a { max-width: 100%; }
+.accessibility-panel, .shop-dialog { max-width: min(32rem, calc(100vw - 1rem)); max-height: calc(100dvh - 1rem); padding: 1.25rem; }
+.accessibility-setting { gap: .75rem; }
+.accessibility-panel [role="combobox"] { width: 100%; min-width: 0; }
+.accessibility-panel [role="combobox"] > span { white-space: normal; overflow-wrap: anywhere; }
+
+@media (min-width: 48rem) {
+  .scanner-layout { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; }
+  .scanner-manual { border-top: 0; padding-top: 0; }
+  .gizmo-panel { left: auto; right: 1rem; top: calc(var(--dialog-top, 0px) + 1rem); height: calc(var(--dialog-height, 100dvh) - 2rem); width: min(30rem, calc(100vw - 2rem)); }
+}
+@media (min-width: 64rem) {
+  .welcome-page:not(.auth-page) .welcome-content { max-width: 72rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem 3rem; padding: 2rem; }
+  .welcome-content .illustration-scene { grid-row: 1 / 3; width: 100%; max-width: 30rem; margin: 0; }
+  .welcome-content .welcome-copy { text-align: left; }
+  .welcome-content .welcome-description { max-width: 38ch; margin-inline: 0; }
+  .welcome-content .welcome-actions { align-items: stretch; }
+  .welcome-content .step-dots { justify-content: flex-start; }
+  .basket-layout, .inventory-layout { grid-template-columns: minmax(0, 1.7fr) minmax(19rem, 1fr); }
+  .checkout-layout { grid-template-columns: minmax(0, 1.5fr) minmax(19rem, 1fr); }
+  .checkout-layout > fieldset { grid-column: 1; grid-row: 1 / 3; }
+  .checkout-submit { grid-column: 2; }
+}
+@media (max-width: 47.99rem) {
+  .book-detail { grid-template-columns: minmax(0, 1fr); }
+  .book-detail > .book-cover, .book-detail > .book-cover-photo { max-width: 12rem; margin-inline: auto; }
+  .auth-header-actions { width: 100%; justify-content: space-between; }
+  .auth-header-actions > * { min-width: 0; white-space: normal; height: auto; min-height: 2.75rem; }
+  .auth-header-actions > a { max-width: 55%; text-align: right; }
+  .scanner-panel { width: calc(100% - 1rem); max-height: calc(var(--dialog-height, 100dvh) - 1rem); }
+  .scanner-heading, .scanner-body { padding-inline: .85rem; }
+}
+@media (max-width: 25rem) {
+  .member-header .brand-mark, .welcome-header .brand-mark { font-size: 1.25rem; }
+  .member-tabs .quiet-button { padding-inline: .25rem; }
+  .home-options .home-option { padding: 1rem; gap: .75rem; }
+  .catalog-book-illustrated .catalog-book-link { padding: .75rem; gap: .75rem; }
+  .gizmo-header { padding: .65rem; gap: .5rem; }
+  .gizmo-avatar { width: 2.25rem; height: 2.25rem; }
+  .gizmo-messages, .gizmo-composer { padding: .75rem; }
+  .gizmo-message { padding: .75rem; }
+  .gizmo-message-user { margin-left: .5rem; }
+  .accessibility-panel { padding: 1rem; }
+}
+@media (max-height: 32rem) and (min-width: 40rem) {
+  .scanner-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .scanner-camera video { height: 9rem; }
+  .scanner-placeholder { min-height: 8rem; }
+}
+/* Query the panel itself: a mobile keyboard need not resize the layout viewport. */
+@container gizmo (max-height: 32rem) {
+  .gizmo-header { padding-block: .35rem; }
+  .gizmo-header p { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .gizmo-header .gizmo-avatar { width: 2rem; height: 2rem; }
+  .gizmo-toolbar { padding-block: 0; }
+  .gizmo-composer { padding-block: .4rem; }
+  .gizmo-composer textarea { height: 2.75rem; }
+  .gizmo-composer > p { font-size: .65rem; }
+}

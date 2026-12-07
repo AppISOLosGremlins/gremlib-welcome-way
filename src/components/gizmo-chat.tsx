@@ -5,6 +5,7 @@ import { BookOpen, LoaderCircle, Send, Sparkles, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import gremlibPeek from "@/assets/gremlib-peek.png.asset.json";
 import { askGizmo } from "@/lib/gizmo.functions";
+import { useDialogViewport } from "@/hooks/use-dialog-viewport";
 import type { GizmoReply } from "@/lib/gizmo";
 
 type Message = { role: "user" | "model"; text: string; reply?: GizmoReply };
@@ -18,6 +19,7 @@ export function GizmoChat() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [failed, setFailed] = useState<Message[] | null>(null);
+  const viewportStyle = useDialogViewport(open);
   const viewport = useRef<HTMLDivElement>(null);
   const pending = useRef(false);
   const alive = useRef(true);
@@ -49,7 +51,7 @@ export function GizmoChat() {
     <Dialog.Trigger asChild><button type="button" className="member-peek" aria-label="Hablar con Gizmo, tu asistente de libros"><img src={gremlibPeek.url} alt="" /></button></Dialog.Trigger>
     <Dialog.Portal>
       <Dialog.Overlay className="gizmo-overlay" />
-      <Dialog.Content className="gizmo-panel" onOpenAutoFocus={event => {
+      <Dialog.Content className="gizmo-panel" style={viewportStyle} onOpenAutoFocus={event => {
         // Avoid opening the mobile keyboard before the user chooses to type.
         event.preventDefault(); document.getElementById("gizmo-heading")?.focus();
       }}>
@@ -68,9 +70,9 @@ export function GizmoChat() {
             </div>)}
           </article>)}
           {busy && <p className="gizmo-working" role="status"><LoaderCircle className="animate-spin motion-reduce:animate-none" aria-hidden="true" size={18} /> Gizmo está consultando…</p>}
-        </div>
         {error && <div className="gizmo-error"><p role="alert">{error}</p><div><Button variant="outline" size="sm" onClick={() => failed && void send(failed.at(-1)?.text ?? "", failed)}>Reintentar</Button><Button variant="ghost" size="sm" onClick={discardFailed}>Editar mensaje</Button></div></div>}
         {!busy && !failed && suggestions.length > 0 && <div className="gizmo-suggestions gizmo-followups">{suggestions.map((s, i) => <button key={i} onClick={() => void send(s)}>{s}</button>)}</div>}
+        </div>
         <form className="gizmo-composer" onSubmit={event => { event.preventDefault(); void send(draft); }}>
           <label htmlFor="gizmo-input" className="sr-only">Mensaje para Gizmo</label>
           <textarea id="gizmo-input" rows={2} maxLength={1000} value={draft} disabled={busy || !!failed} placeholder="Pregúntame por tu próxima lectura…" onChange={event => setDraft(event.target.value)} onKeyDown={event => { if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); if (!failed) void send(draft); } }} />
