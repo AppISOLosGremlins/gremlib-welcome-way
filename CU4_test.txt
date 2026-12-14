@@ -1,0 +1,47 @@
+        //EXAMEN SPRINT 3 ISII
+        [Fact]
+        [Trait("LevelTesting", "Funcional Testing")]
+        public void Ensayo_FiltraDosVeces_ModificaLaSeleccion_YPublicaLaResena()
+        {
+            //Arrange: abrir el catálogo como cliente y preparar un título para esta ejecución.
+            AbrirSelect();
+            string tituloResena = "Reseña: examen";
+
+            //Primer filtro: seleccionar a Harry entre los libros de tapa dura.
+            pagina.Filtrar("Tapa dura", "");
+            var primerResultado = pagina.LeerCatalogo(1);
+            Assert.Equal(Harry, Assert.Single(primerResultado)[0]);
+            pagina.Anadir(Harry);
+
+            //Segundo filtro: vaciar el tipo y buscar por género.
+            //Harry debe continuar seleccionado aunque ya no aparezca en el resultado.
+            pagina.Filtrar("", "Economía");
+            var segundoResultado = pagina.LeerCatalogo(2);
+            Assert.Contains(segundoResultado, fila => fila[0] == Padre);
+            pagina.Anadir(Padre);
+            Assert.Equal(new[] { Harry, Padre }, pagina.LeerSeleccion());
+
+            //Entrar en Create con los dos libros y volver al Select para modificar la lista.
+            pagina.HacerResena();
+            Assert.Equal(new[] { Harry, Padre }, crear.LeerTitulos());
+            crear.ModificarLibros();
+            pagina.Quitar(Harry);
+            Assert.Equal(new[] { Padre }, pagina.LeerSeleccion());
+
+            //Continuar con el libro restante, completar el formulario y confirmar el POST.
+            pagina.HacerResena();
+            Assert.Equal(new[] { Padre }, crear.LeerTitulos());
+            RellenarDatosValidos(tituloResena);
+            crear.ValorarLibro(Padre, 5, DescripcionValida);
+            crear.Publicar();
+            crear.ConfirmarPublicacion();
+
+            //Assert final: el detalle corresponde a esta publicación y contiene solo a Padre.
+            var cabecera = detalle.LeerCabecera();
+            Assert.Equal(tituloResena, cabecera[0]);
+            Assert.Equal($"{NombreCliente} {ApellidosCliente}", cabecera[1]);
+            Assert.Equal(TelefonoCliente, cabecera[2]);
+
+            var libroPublicado = Assert.Single(detalle.LeerLibrosResenados());
+            Assert.Equal(new[] { Padre, "Penguin", "Tapa blanda", "5 / 5", DescripcionValida }, libroPublicado);
+        }
